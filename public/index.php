@@ -1,6 +1,5 @@
 <?php
 // public/index.php
-require __DIR__ . '/../app/models/categorie.php';
 require __DIR__ . '/../vendor/autoload.php';
 
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
@@ -10,7 +9,9 @@ Flight::register('db', 'PDO', ['sqlite:' . __DIR__ . '/../data/shop.db'], functi
     $pdo->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);
 });
 
-// Fonction de rendu commune : header + contenu + footer dans le layout
+require __DIR__ . '/../app/models/categorie.php';
+require __DIR__ . '/../app/models/produit.php';
+
 function page($vue, $donnees = [])
 {
     Flight::render('partials/header', ['categories' => liste_categories()], 'header');
@@ -21,6 +22,16 @@ function page($vue, $donnees = [])
 
 Flight::route('/', function () {
     page('home', ['titre' => 'Accueil']);
+});
+
+Flight::route('/categorie/@id:[0-9]+', function ($id) {
+    $categorie = trouver_categorie($id);
+    if (!$categorie) { Flight::notFound(); return; }
+    page('produits', [
+        'titre'     => $categorie['nom'],
+        'categorie' => $categorie,
+        'produits'  => produits_par_categorie($id),
+    ]);
 });
 
 Flight::start();
