@@ -37,8 +37,8 @@ Une ligne par étape du sujet. Le statut prend l'une des valeurs : `à faire`, `
 | 0 | Installation FlightPHP, layout, header, footer, chemins `/assets` | Ny Arotia| | fait| |
 | 1 | Table `categorie`, menu issu de la base | Ny Arotia| | fait| |
 | 2 | Table `produit`, liste des produits d'une catégorie | Ny Arotia| | fait| |
-| 3 | Fiche produit | Joellara| | en cours| |
-| 4 | Backoffice : ajout et liste | | | | |
+| 3 | Fiche produit | Joellara| | fait| |
+| 4 | Backoffice : ajout et liste | | | en cours| |
 | 5 | Backoffice : modification | | | | |
 | 6 | Backoffice : suppression, photos multiples | | | | |
 | 7 | CRUD catégorie, validations | | | | |
