@@ -35,8 +35,8 @@ Une ligne par étape du sujet. Le statut prend l'une des valeurs : `à faire`, `
 | Étape | Tâche | Responsable principal | Aide apportée par | Statut | Commits (hash courts) |
 |---|---|---|---|---|---|
 | 0 | Installation FlightPHP, layout, header, footer, chemins `/assets` | Ny Arotia| | fait| |
-| 1 | Table `categorie`, menu issu de la base | | | | |
-| 2 | Table `produit`, liste des produits d'une catégorie | | | | |
+| 1 | Table `categorie`, menu issu de la base | Ny Arotia| | fait| |
+| 2 | Table `produit`, liste des produits d'une catégorie | | | en cours| |
 | 3 | Fiche produit | | | | |
 | 4 | Backoffice : ajout et liste | | | | |
 | 5 | Backoffice : modification | | | | |

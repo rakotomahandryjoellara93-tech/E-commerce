@@ -1,5 +1,6 @@
 <?php
 // public/index.php
+require __DIR__ . '/../app/models/categorie.php';
 require __DIR__ . '/../vendor/autoload.php';
 
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
@@ -12,7 +13,7 @@ Flight::register('db', 'PDO', ['sqlite:' . __DIR__ . '/../data/shop.db'], functi
 // Fonction de rendu commune : header + contenu + footer dans le layout
 function page($vue, $donnees = [])
 {
-    Flight::render('partials/header', [], 'header');
+    Flight::render('partials/header', ['categories' => liste_categories()], 'header');
     Flight::render('partials/footer', [], 'footer');
     Flight::render($vue, $donnees, 'contenu');
     Flight::render('layout', ['titre' => $donnees['titre'] ?? 'Hexashop']);
