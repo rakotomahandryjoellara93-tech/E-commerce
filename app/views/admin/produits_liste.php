@@ -10,6 +10,7 @@
             <th>Nom</th>
             <th>Prix</th>
             <th>Catégorie</th>
+            <th>Actions</th>
         </tr>
     </thead>
     <tbody>
@@ -19,6 +20,7 @@
                 <td><?= htmlspecialchars($p['nom']) ?></td>
                 <td>$<?= number_format($p['prix'], 2) ?></td>
                 <td><?= htmlspecialchars($p['categorie']) ?></td>
+                <td><a href="/admin/produits/<?= (int) $p['id'] ?>/modifier" class="btn btn-sm btn-warning">Modifier</a></td>
             </tr>
         <?php endforeach; ?>
     </tbody>

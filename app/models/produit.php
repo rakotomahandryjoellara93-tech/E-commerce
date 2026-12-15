@@ -60,3 +60,14 @@ function photo_url($photo)
     }
     return '/assets/images/' . $photo;
 }
+// Si $photo est null, on garde l'ancienne photo (COALESCE).
+function modifier_produit($id, $nom, $prix, $description, $note, $photo, $categorieId)
+{
+    $stmt = Flight::db()->prepare(
+        'UPDATE produit
+         SET nom = ?, prix = ?, description = ?, note = ?,
+             photo = COALESCE(?, photo), categorie_id = ?
+         WHERE id = ?'
+    );
+    $stmt->execute([$nom, $prix, $description, $note, $photo, $categorieId, $id]);
+}

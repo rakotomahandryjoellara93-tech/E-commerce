@@ -39,8 +39,8 @@ Une ligne par étape du sujet. Le statut prend l'une des valeurs : `à faire`, `
 | 2 | Table `produit`, liste des produits d'une catégorie | Ny Arotia| | fait| |
 | 3 | Fiche produit | Joellara| | fait| |
 | 4 | Backoffice : ajout et liste | Joellara | | fait| |
-| 5 | Backoffice : modification | Ny Arotia | | en cours| |
-| 6 | Backoffice : suppression, photos multiples | | | | |
+| 5 | Backoffice : modification | Ny Arotia | | fait| |
+| 6 | Backoffice : suppression, photos multiples | Ny Arotia| | en cours| |
 | 7 | CRUD catégorie, validations | | | | |
 
 ---

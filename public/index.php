@@ -80,4 +80,34 @@ Flight::route('POST /admin/produits/ajout', function () {
 
     Flight::redirect('/admin/produits');
 });
+Flight::route('GET /admin/produits/@id:[0-9]+/modifier', function ($id) {
+    $produit = fiche_produit($id);
+    if (!$produit) { Flight::notFound(); return; }
+
+    admin_page('admin/produit_form', [
+        'titre'      => 'Modifier le produit',
+        'action'     => '/admin/produits/' . (int) $id . '/modifier',
+        'categories' => liste_categories(),
+        'produit'    => $produit,
+    ]);
+});
+
+Flight::route('POST /admin/produits/@id:[0-9]+/modifier', function ($id) {
+    if (!fiche_produit($id)) { Flight::notFound(); return; }
+
+    $d = Flight::request()->data;
+    $photo = enregistrer_photo($_FILES['photo'] ?? null); // null = on garde l'ancienne
+
+    modifier_produit(
+        $id,
+        trim((string) $d->nom),
+        (float) $d->prix,
+        trim((string) $d->description),
+        (int) $d->note,
+        $photo,
+        (int) $d->categorie_id
+    );
+
+    Flight::redirect('/admin/produits');
+});
 Flight::start();

@@ -41,6 +41,12 @@
 
     <div class="form-group">
         <label for="photo">Photo</label>
+        <?php if (!empty($p['photo'])): ?>
+    <div class="mb-2">
+        <img src="<?= htmlspecialchars(photo_url($p['photo'])) ?>" alt="" style="max-height:100px">
+        <small class="form-text text-muted">Laisse vide pour garder la photo actuelle.</small>
+    </div>
+<?php endif; ?>
         <input type="file" class="form-control-file" id="photo" name="photo" accept="image/*">
     </div>
 
