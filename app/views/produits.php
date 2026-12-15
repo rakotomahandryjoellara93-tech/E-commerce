@@ -28,7 +28,7 @@
                                 </ul>
                             </div>
                             <a href="/produit/<?= (int) $p['id'] ?>">
-                                <img src="/assets/images/<?= htmlspecialchars($p['photo']) ?>" alt="<?= htmlspecialchars($p['nom']) ?>">
+                                <img src="<?= htmlspecialchars(photo_url($p['photo'])) ?>" alt="<?= htmlspecialchars($p['nom']) ?>">
                             </a>
                         </div>
                         <div class="down-content">

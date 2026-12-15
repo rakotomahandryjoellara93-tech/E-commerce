@@ -16,7 +16,7 @@
         <div class="row">
             <div class="col-lg-8">
                 <div class="left-images">
-                    <img src="/assets/images/<?= htmlspecialchars($produit['photo']) ?>" alt="<?= htmlspecialchars($produit['nom']) ?>">
+                    <img src="<?= htmlspecialchars(photo_url($produit['photo'])) ?>" alt="<?= htmlspecialchars($produit['nom']) ?>">
                 </div>
             </div>
             <div class="col-lg-4">

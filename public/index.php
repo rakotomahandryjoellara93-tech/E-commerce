@@ -20,6 +20,12 @@ function page($vue, $donnees = [])
     Flight::render('layout', ['titre' => $donnees['titre'] ?? 'Hexashop']);
 }
 
+function admin_page($vue, $donnees = [])
+{
+    Flight::render($vue, $donnees, 'contenu');
+    Flight::render('admin/layout', ['titre' => $donnees['titre'] ?? 'Backoffice']);
+}
+
 Flight::route('/', function () {
     page('home', ['titre' => 'Accueil']);
 });
@@ -43,4 +49,35 @@ Flight::route('/produit/@id:[0-9]+', function ($id) {
     ]);
 });
 
+// ---------- Backoffice ----------
+Flight::route('GET /admin/produits', function () {
+    admin_page('admin/produits_liste', [
+        'titre'    => 'Produits',
+        'produits' => tous_les_produits(),
+    ]);
+});
+
+Flight::route('GET /admin/produits/ajout', function () {
+    admin_page('admin/produit_form', [
+        'titre'      => 'Ajouter un produit',
+        'action'     => '/admin/produits/ajout',
+        'categories' => liste_categories(),
+    ]);
+});
+
+Flight::route('POST /admin/produits/ajout', function () {
+    $d = Flight::request()->data;
+    $photo = enregistrer_photo($_FILES['photo'] ?? null);
+
+    ajouter_produit(
+        trim((string) $d->nom),
+        (float) $d->prix,
+        trim((string) $d->description),
+        (int) $d->note,
+        $photo,
+        (int) $d->categorie_id
+    );
+
+    Flight::redirect('/admin/produits');
+});
 Flight::start();
